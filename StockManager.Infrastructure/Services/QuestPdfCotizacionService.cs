@@ -96,7 +96,7 @@ public class QuestPdfCotizacionService : ICotizacionPdfService
                         foreach (var l in c.Lineas)
                         {
                             tabla.Cell().PaddingVertical(2).Text(l.ProductoNombre);
-                            tabla.Cell().PaddingVertical(2).AlignRight().Text(l.Cantidad.ToString());
+                            tabla.Cell().PaddingVertical(2).AlignRight().Text(FormatoTexto.Cantidad(l.Cantidad));
                             tabla.Cell().PaddingVertical(2).AlignRight().Text($"$ {l.PrecioUnitario:N0}");
                             tabla.Cell().PaddingVertical(2).AlignRight().Text($"$ {l.Subtotal:N0}");
                         }

@@ -26,6 +26,7 @@ public class BackorderRequestConfiguration : IEntityTypeConfiguration<BackorderR
             .IsRequired();
 
         builder.Property(br => br.CantidadDeseada)
+            .HasPrecision(18, 3)
             .IsRequired();
 
         builder.Property(br => br.FechaSolicitud)

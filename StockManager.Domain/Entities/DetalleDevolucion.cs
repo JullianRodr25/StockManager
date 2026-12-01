@@ -1,3 +1,5 @@
+using StockManager.Domain.Common;
+
 namespace StockManager.Domain.Entities;
 
 /// <summary>
@@ -20,7 +22,7 @@ public class DetalleDevolucion
     public int? DetalleVentaId { get; private set; }
 
     public int ProductoId { get; private set; }
-    public int Cantidad { get; private set; }
+    public decimal Cantidad { get; private set; }
 
     /// <summary>Devuelto: precio de la venta original. Entregado: precio vigente al momento del cambio.</summary>
     public decimal PrecioUnitario { get; private set; }
@@ -31,12 +33,12 @@ public class DetalleDevolucion
     /// </summary>
     public bool ReintegradoAlStock { get; private set; }
 
-    public decimal Subtotal => Cantidad * PrecioUnitario;
+    public decimal Subtotal => Dinero.Subtotal(PrecioUnitario, Cantidad);
 
     private DetalleDevolucion() { }
 
     public static DetalleDevolucion CrearDevuelto(
-        int devolucionId, int detalleVentaId, int productoId, int cantidad, decimal precioUnitario, bool reintegrarAlStock)
+        int devolucionId, int detalleVentaId, int productoId, decimal cantidad, decimal precioUnitario, bool reintegrarAlStock)
     {
         if (detalleVentaId <= 0)
             throw new ArgumentException("DetalleVentaId debe ser mayor a 0.", nameof(detalleVentaId));
@@ -45,13 +47,13 @@ public class DetalleDevolucion
     }
 
     public static DetalleDevolucion CrearEntregado(
-        int devolucionId, int productoId, int cantidad, decimal precioUnitario)
+        int devolucionId, int productoId, decimal cantidad, decimal precioUnitario)
     {
         return Crear(devolucionId, SentidoEntregado, null, productoId, cantidad, precioUnitario, false);
     }
 
     private static DetalleDevolucion Crear(
-        int devolucionId, string sentido, int? detalleVentaId, int productoId, int cantidad, decimal precioUnitario, bool reintegrado)
+        int devolucionId, string sentido, int? detalleVentaId, int productoId, decimal cantidad, decimal precioUnitario, bool reintegrado)
     {
         if (devolucionId <= 0)
             throw new ArgumentException("DevolucionId debe ser mayor a 0.", nameof(devolucionId));

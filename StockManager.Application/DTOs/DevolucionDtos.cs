@@ -3,10 +3,10 @@ namespace StockManager.Application.DTOs;
 /// <param name="DetalleVentaId">Línea de la venta original que se devuelve.</param>
 /// <param name="Cantidad">Cuántas unidades; no puede superar lo vendido menos lo ya devuelto.</param>
 /// <param name="ReintegrarAlStock">false cuando el producto vuelve dañado o inservible y no debe sumarse al inventario.</param>
-public record LineaDevolucionRequest(int DetalleVentaId, int Cantidad, bool ReintegrarAlStock = true);
+public record LineaDevolucionRequest(int DetalleVentaId, decimal Cantidad, bool ReintegrarAlStock = true);
 
 /// <summary>Producto que el cliente se lleva a cambio, al precio vigente.</summary>
-public record LineaCambioRequest(int ProductoId, int Cantidad);
+public record LineaCambioRequest(int ProductoId, decimal Cantidad);
 
 /// <param name="Motivo">Obligatorio: por qué se devuelve (queda en el historial).</param>
 /// <param name="Devueltas">Al menos una línea.</param>
@@ -28,7 +28,7 @@ public record DetalleDevolucionResponse(
     int? DetalleVentaId,
     int ProductoId,
     string NombreProducto,
-    int Cantidad,
+    decimal Cantidad,
     decimal PrecioUnitario,
     decimal Subtotal,
     bool ReintegradoAlStock

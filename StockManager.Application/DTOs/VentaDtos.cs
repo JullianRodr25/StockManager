@@ -1,6 +1,6 @@
 namespace StockManager.Application.DTOs;
 
-public record LineaVentaRequest(int ProductoId, int Cantidad);
+public record LineaVentaRequest(int ProductoId, decimal Cantidad);
 
 /// <summary>
 /// Una línea del desglose de un pago "Mixto": cuánto de la venta se pagó con este método
@@ -47,7 +47,7 @@ public record DetalleVentaResponse(
     int Id,
     int ProductoId,
     string ProductoNombre,
-    int Cantidad,
+    decimal Cantidad,
     decimal PrecioUnitario,
     decimal SubtotalSinIva,
     decimal Iva,
@@ -114,7 +114,7 @@ public record AbonoResponse(
     int EmpleadoId
 );
 
-public record EditarCantidadLineaRequest(int Cantidad);
+public record EditarCantidadLineaRequest(decimal Cantidad);
 
 /// <summary>
 /// Un producto vendido recientemente, para los accesos directos del mostrador en Ventas (el

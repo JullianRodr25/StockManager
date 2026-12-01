@@ -221,7 +221,7 @@ public class CotizacionService : ICotizacionService
         string? NombreCliente,
         string? TelefonoCliente,
         string? EmailCliente,
-        List<(int ProductoId, int Cantidad, decimal PrecioUnitario)> Lineas);
+        List<(int ProductoId, decimal Cantidad, decimal PrecioUnitario)> Lineas);
 
     /// <summary>
     /// Valida productos y precios y resuelve los datos del cliente. Un cliente registrado aporta
@@ -256,6 +256,8 @@ public class CotizacionService : ICotizacionService
 
             if (linea.Cantidad <= 0)
                 throw new ArgumentException($"La cantidad para el producto '{producto.Nombre}' debe ser mayor a 0.");
+
+            producto.ValidarCantidad(linea.Cantidad);
 
             var precio = linea.Precio ?? producto.Precio;
             if (precio <= 0)

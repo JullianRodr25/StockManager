@@ -56,7 +56,7 @@ public class Cotizacion
         string? emailCliente,
         DateOnly fechaVencimiento,
         string? notas,
-        IReadOnlyList<(int ProductoId, int Cantidad, decimal PrecioUnitario)> lineas,
+        IReadOnlyList<(int ProductoId, decimal Cantidad, decimal PrecioUnitario)> lineas,
         DateOnly hoy)
     {
         if (empleadoId <= 0)
@@ -85,7 +85,7 @@ public class Cotizacion
         string? emailCliente,
         DateOnly fechaVencimiento,
         string? notas,
-        IReadOnlyList<(int ProductoId, int Cantidad, decimal PrecioUnitario)> lineas,
+        IReadOnlyList<(int ProductoId, decimal Cantidad, decimal PrecioUnitario)> lineas,
         DateOnly hoy)
     {
         ExigirVigente("editar");
@@ -137,7 +137,7 @@ public class Cotizacion
         string? emailCliente,
         DateOnly fechaVencimiento,
         string? notas,
-        IReadOnlyList<(int ProductoId, int Cantidad, decimal PrecioUnitario)> lineas,
+        IReadOnlyList<(int ProductoId, decimal Cantidad, decimal PrecioUnitario)> lineas,
         DateOnly hoy)
     {
         if (lineas is null || lineas.Count == 0)

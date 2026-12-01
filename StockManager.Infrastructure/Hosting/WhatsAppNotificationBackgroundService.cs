@@ -226,7 +226,7 @@ public class WhatsAppNotificationBackgroundService : BackgroundService
                 PlantillasMensajesWhatsApp.StockBajoAdmin(producto.Nombre, producto.StockActual, producto.StockMinimo))
             : await sender.EnviarTextoLibreAsync(
                 telefonoAdmin,
-                $"Ferretería Gold\n📉 Stock bajo: {producto.Nombre}\nQuedan {producto.StockActual} unidad(es) (mínimo {producto.StockMinimo}).");
+                $"Ferretería Gold\n📉 Stock bajo: {producto.Nombre}\nQuedan {FormatoTexto.Cantidad(producto.StockActual)} unidad(es) (mínimo {producto.StockMinimo}).");
         await RegistrarLogAsync(db, telefonoAdmin, "StockBajoAdmin", evento.ProductoId, resultado, ct);
     }
 

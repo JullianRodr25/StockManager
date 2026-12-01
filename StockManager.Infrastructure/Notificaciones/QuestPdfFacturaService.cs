@@ -246,7 +246,7 @@ public class QuestPdfFacturaService : IFacturaPdfService
                 static IContainer Fila(IContainer c) => c.PaddingVertical(3);
                 tabla.Cell().Element(Fila).Text(numero.ToString()).FontSize(8);
                 tabla.Cell().Element(Fila).Text(l.Producto).FontSize(8);
-                tabla.Cell().Element(Fila).AlignRight().Text(l.Cantidad.ToString()).FontSize(8);
+                tabla.Cell().Element(Fila).AlignRight().Text(FormatoTexto.Cantidad(l.Cantidad)).FontSize(8);
                 tabla.Cell().Element(Fila).AlignCenter().Text("EA").FontSize(7);
                 tabla.Cell().Element(Fila).AlignRight().Text(Moneda(l.PrecioUnitario)).FontSize(8);
                 tabla.Cell().Element(Fila).AlignRight().Text(l.TarifaIva > 0 ? $"{l.TarifaIva:0.##}%" : "").FontSize(8);

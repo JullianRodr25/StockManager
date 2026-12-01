@@ -14,11 +14,11 @@ public class DomainException : Exception
 /// </summary>
 public class StockInsuficienteException : DomainException
 {
-    public int StockActual { get; }
-    public int CantidadSolicitada { get; }
+    public decimal StockActual { get; }
+    public decimal CantidadSolicitada { get; }
 
-    public StockInsuficienteException(int stockActual, int cantidadSolicitada)
-        : base($"Stock insuficiente. Disponible: {stockActual}, Solicitado: {cantidadSolicitada}")
+    public StockInsuficienteException(decimal stockActual, decimal cantidadSolicitada)
+        : base($"Stock insuficiente. Disponible: {Common.FormatoTexto.Cantidad(stockActual)}, Solicitado: {Common.FormatoTexto.Cantidad(cantidadSolicitada)}")
     {
         StockActual = stockActual;
         CantidadSolicitada = cantidadSolicitada;

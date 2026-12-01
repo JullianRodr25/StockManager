@@ -28,6 +28,14 @@ public static partial class FormatoTexto
     [GeneratedRegex(@"\p{L}+", RegexOptions.CultureInvariant)]
     private static partial Regex Palabras();
 
+    private static readonly System.Globalization.CultureInfo Colombia = new("es-CO");
+
+    /// <summary>
+    /// Cantidad legible para imprimir: sin ceros de más y con coma decimal. Las cantidades se
+    /// guardan con 3 decimales (2,500), pero en la factura se lee "2,5"; y un entero sale "3".
+    /// </summary>
+    public static string Cantidad(decimal cantidad) => cantidad.ToString("0.###", Colombia);
+
     /// <summary>"GALON BLANCA tipo 1" → "Galon Blanca Tipo 1". Null/blanco se devuelven tal cual.</summary>
     public static string? ATitulo(string? texto)
     {

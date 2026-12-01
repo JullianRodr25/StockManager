@@ -109,11 +109,11 @@ public static class PlantillasMensajesWhatsApp
     /// {{2}}. ¿Podrías ayudarnos a coordinar una reposición?"
     /// </summary>
     public static Dictionary<string, string> StockBajoProveedor(
-        string nombreProveedor, IReadOnlyList<(string Nombre, int StockActual, int StockMinimo)> productos)
+        string nombreProveedor, IReadOnlyList<(string Nombre, decimal StockActual, int StockMinimo)> productos)
     {
         // Sin saltos de línea (Meta los rechaza dentro de un placeholder): se listan separados
         // por "; " en vez de uno por línea como hacía la versión de texto libre.
-        var lista = string.Join("; ", productos.Select(p => $"{p.Nombre} (quedan {p.StockActual}, mínimo {p.StockMinimo})"));
+        var lista = string.Join("; ", productos.Select(p => $"{p.Nombre} (quedan {FormatoTexto.Cantidad(p.StockActual)}, mínimo {p.StockMinimo})"));
 
         return new Dictionary<string, string>
         {
@@ -126,11 +126,11 @@ public static class PlantillasMensajesWhatsApp
     /// Variables para la plantilla "alerta_stock_bajo_admin":
     /// "📉 Stock bajo: {{1}}. Quedan {{2}} unidad(es) (mínimo {{3}})."
     /// </summary>
-    public static Dictionary<string, string> StockBajoAdmin(string nombreProducto, int stockActual, int stockMinimo) =>
+    public static Dictionary<string, string> StockBajoAdmin(string nombreProducto, decimal stockActual, int stockMinimo) =>
         new()
         {
             ["1"] = nombreProducto,
-            ["2"] = stockActual.ToString(),
+            ["2"] = FormatoTexto.Cantidad(stockActual),
             ["3"] = stockMinimo.ToString()
         };
 }

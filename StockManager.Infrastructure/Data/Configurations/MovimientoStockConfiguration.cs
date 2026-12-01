@@ -28,6 +28,7 @@ public class MovimientoStockConfiguration : IEntityTypeConfiguration<MovimientoS
             .HasMaxLength(50);
 
         builder.Property(ms => ms.Cantidad)
+            .HasPrecision(18, 3)
             .IsRequired();
 
         builder.Property(ms => ms.Fecha)

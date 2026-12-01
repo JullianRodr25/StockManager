@@ -78,7 +78,7 @@ public interface IProductoService
     /// </summary>
     /// <param name="id">Id del producto</param>
     /// <param name="delta">Cuánto sumar (positivo) o restar (negativo) al stock actual</param>
-    Task<ProductoResponse> AjustarStockAsync(int id, int delta);
+    Task<ProductoResponse> AjustarStockAsync(int id, decimal delta);
 
     /// <summary>
     /// Obtiene todos los productos que tienen etiquetas pendientes de imprimir.
