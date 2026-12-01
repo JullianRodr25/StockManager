@@ -4,7 +4,7 @@ namespace StockManager.Application.DTOs;
 
 public record LineaCotizacionRequest(
     int ProductoId,
-    int Cantidad,
+    decimal Cantidad,
     // null = precio de lista actual. Un precio distinto al de lista (descuento) solo lo puede
     // fijar un Admin; al editar, un Caja puede conservar el precio ya cotizado de la línea.
     decimal? PrecioUnitario = null);
@@ -34,12 +34,12 @@ public class GuardarCotizacionRequest
 public record LineaCotizacionResponse(
     int ProductoId,
     string ProductoNombre,
-    int Cantidad,
+    decimal Cantidad,
     decimal PrecioUnitario,
     decimal Subtotal,
     // Precio de lista de hoy, para que la pantalla muestre si cambió desde que se cotizó.
     decimal PrecioActual,
-    int StockDisponible);
+    decimal StockDisponible);
 
 public record CotizacionResponse(
     int Id,

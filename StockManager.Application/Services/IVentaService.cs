@@ -31,7 +31,7 @@ public interface IVentaService
 
     Task<List<AbonoResponse>> ObtenerAbonosAsync(int ventaId);
 
-    Task<VentaResponse> EditarCantidadLineaAsync(int ventaId, int detalleId, int nuevaCantidad);
+    Task<VentaResponse> EditarCantidadLineaAsync(int ventaId, int detalleId, decimal nuevaCantidad);
 
     Task<VentaResponse> QuitarLineaAsync(int ventaId, int detalleId);
 

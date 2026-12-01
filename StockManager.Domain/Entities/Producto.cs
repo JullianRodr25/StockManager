@@ -31,7 +31,7 @@ public class Producto
     public string Nombre { get; private set; } = null!;
     public int CategoriaId { get; private set; }
     public decimal Precio { get; private set; }
-    public int StockActual { get; private set; }
+    public decimal StockActual { get; private set; }
     public int StockMinimo { get; private set; }
 
     /// <summary>
@@ -104,7 +104,7 @@ public class Producto
         string nombre,
         int categoriaId,
         decimal precio,
-        int stockActual,
+        decimal stockActual,
         int stockMinimo,
         bool aplicaIva,
         decimal tarifaIva,
@@ -168,6 +168,17 @@ public class Producto
     }
 
     /// <summary>
+    /// Regla de cantidades: se aceptan decimales (2,5 m de cable, 1,5 kg de cemento) con un
+    /// máximo de 3, que es la precisión con la que se guardan. Es pública para que ventas,
+    /// cotizaciones, pedidos y devoluciones apliquen la misma regla antes de armar sus líneas.
+    /// </summary>
+    public void ValidarCantidad(decimal cantidad)
+    {
+        if (decimal.Round(cantidad, 3) != cantidad)
+            throw new ArgumentException($"La cantidad de \"{Nombre}\" admite máximo 3 decimales.", nameof(cantidad));
+    }
+
+    /// <summary>
     /// Decrementa el stock al vender un producto.
     /// Lanza excepción si la operación violaría la invariante (stock negativo).
     /// </summary>
@@ -175,13 +186,15 @@ public class Producto
     /// <returns>El nuevo stock tras la venta</returns>
     /// <exception cref="ProductoInactivoException">Si el producto está inactivo</exception>
     /// <exception cref="StockInsuficienteException">Si el stock resultante sería negativo</exception>
-    public int Vender(int cantidad)
+    public decimal Vender(decimal cantidad)
     {
         if (!Activo)
             throw new ProductoInactivoException(Id, Nombre);
 
         if (cantidad <= 0)
             throw new ArgumentException("La cantidad a vender debe ser mayor a 0.", nameof(cantidad));
+
+        ValidarCantidad(cantidad);
 
         if (StockActual - cantidad < 0)
             throw new StockInsuficienteException(StockActual, cantidad);
@@ -196,10 +209,12 @@ public class Producto
     /// <param name="cantidad">Cantidad a reponer (debe ser > 0)</param>
     /// <returns>El nuevo stock tras la reposición</returns>
     /// <exception cref="ArgumentException">Si la cantidad no es válida</exception>
-    public int Reponer(int cantidad)
+    public decimal Reponer(decimal cantidad)
     {
         if (cantidad <= 0)
             throw new ArgumentException("La cantidad a reponer debe ser mayor a 0.", nameof(cantidad));
+
+        ValidarCantidad(cantidad);
 
         StockActual += cantidad;
         return StockActual;
@@ -214,10 +229,12 @@ public class Producto
     /// </summary>
     /// <param name="delta">Cuánto sumar (positivo) o restar (negativo) al stock actual.</param>
     /// <returns>El nuevo stock tras el ajuste</returns>
-    public int AjustarStock(int delta)
+    public decimal AjustarStock(decimal delta)
     {
         if (delta == 0)
             throw new ArgumentException("El ajuste no puede ser 0.", nameof(delta));
+
+        ValidarCantidad(Math.Abs(delta));
 
         var nuevoStock = StockActual + delta;
         if (nuevoStock < 0)

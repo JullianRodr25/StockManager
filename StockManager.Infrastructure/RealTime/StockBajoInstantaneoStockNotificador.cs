@@ -1,3 +1,4 @@
+using StockManager.Domain.Common;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using StockManager.Application.DTOs;
@@ -91,7 +92,7 @@ public class StockBajoInstantaneoStockNotificador : IStockNotificador
                 await _notificaciones.CrearAsync(
                     "StockBajo",
                     $"Stock bajo: {producto.Nombre}",
-                    $"Quedan {producto.StockActual} unidad(es) (mínimo {producto.StockMinimo}).",
+                    $"Quedan {FormatoTexto.Cantidad(producto.StockActual)} unidad(es) (mínimo {producto.StockMinimo}).",
                     "Producto",
                     producto.Id);
 

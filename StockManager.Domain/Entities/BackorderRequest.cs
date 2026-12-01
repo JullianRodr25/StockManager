@@ -9,7 +9,7 @@ public class BackorderRequest
     public int Id { get; private set; }
     public int ClienteId { get; private set; }
     public int ProductoId { get; private set; }
-    public int CantidadDeseada { get; private set; }
+    public decimal CantidadDeseada { get; private set; }
     public DateTime FechaSolicitud { get; private set; }
     public string Estado { get; private set; } = null!;  // 'Pendiente' | 'Notificado' | 'Cancelado'
     public DateTime? FechaNotificacion { get; private set; }
@@ -23,7 +23,7 @@ public class BackorderRequest
 
     private BackorderRequest() { }
 
-    public static BackorderRequest Crear(int clienteId, int productoId, int cantidadDeseada, int? detallePedidoId = null)
+    public static BackorderRequest Crear(int clienteId, int productoId, decimal cantidadDeseada, int? detallePedidoId = null)
     {
         if (clienteId <= 0)
             throw new ArgumentException("ClienteId debe ser mayor a 0.", nameof(clienteId));

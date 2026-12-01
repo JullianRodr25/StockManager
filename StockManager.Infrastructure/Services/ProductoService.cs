@@ -159,7 +159,7 @@ public class ProductoService : IProductoService
                     UnidadesVendidas = _dbContext.DetallesVenta
                         .Where(d => d.ProductoId == producto.Id
                                     && _dbContext.Ventas.Any(v => v.Id == d.VentaId && !v.EsCotizacion && v.Estado != "Cancelada"))
-                        .Sum(d => (int?)d.Cantidad) ?? 0
+                        .Sum(d => (decimal?)d.Cantidad) ?? 0
                 });
 
         if (categoriaId.HasValue)
@@ -420,7 +420,7 @@ public class ProductoService : IProductoService
         await _dbContext.SaveChangesAsync();
     }
 
-    public async Task<ProductoResponse> AjustarStockAsync(int id, int delta)
+    public async Task<ProductoResponse> AjustarStockAsync(int id, decimal delta)
     {
         var producto = await _dbContext.Productos.FindAsync(id);
         if (producto == null)

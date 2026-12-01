@@ -31,6 +31,7 @@ public class ProductoConfiguration : IEntityTypeConfiguration<Producto>
             .IsRequired();
 
         builder.Property(p => p.StockActual)
+            .HasPrecision(18, 3)
             .IsRequired();
 
         builder.Property(p => p.StockMinimo)

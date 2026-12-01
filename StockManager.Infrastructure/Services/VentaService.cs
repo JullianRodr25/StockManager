@@ -190,7 +190,7 @@ public class VentaService : IVentaService
                 ? precioCotizado
                 : producto.Precio;
 
-            var bruto = precioUnitario * linea.Cantidad;
+            var bruto = Dinero.Subtotal(precioUnitario, linea.Cantidad);
             var iva = bruto * (producto.TarifaIva / 100m);
             var subtotalSinIva = bruto - iva;
             var subtotalConIva = bruto;
@@ -519,7 +519,7 @@ public class VentaService : IVentaService
             throw new ArgumentException($"El producto con ID {linea.ProductoId} no existe.");
 
         // Ver RegistrarVentaAsync: Precio ya incluye el IVA, se descompone, no se suma.
-        var bruto = producto.Precio * linea.Cantidad;
+        var bruto = Dinero.Subtotal(producto.Precio, linea.Cantidad);
         var subtotalConIva = bruto;
 
         producto.Vender(linea.Cantidad);
@@ -823,7 +823,7 @@ public class VentaService : IVentaService
             .ToListAsync();
     }
 
-    public async Task<VentaResponse> EditarCantidadLineaAsync(int ventaId, int detalleId, int nuevaCantidad)
+    public async Task<VentaResponse> EditarCantidadLineaAsync(int ventaId, int detalleId, decimal nuevaCantidad)
     {
         if (nuevaCantidad <= 0)
             throw new ArgumentException("La cantidad debe ser mayor a 0.");
@@ -853,7 +853,8 @@ public class VentaService : IVentaService
         // PrecioUnitario ya es el valor final (IVA incluido si aplica) que se cobró por unidad,
         // así que el impacto de cambiar la cantidad es una simple multiplicación directa — no
         // hay que volver a sumarle IVA encima (ver RegistrarVentaAsync).
-        var deltaMonetario = diferencia * detalle.PrecioUnitario;
+        var deltaMonetario = Dinero.Subtotal(detalle.PrecioUnitario, nuevaCantidad)
+                             - Dinero.Subtotal(detalle.PrecioUnitario, detalle.Cantidad);
 
         if (deltaMonetario < 0)
         {
@@ -950,7 +951,7 @@ public class VentaService : IVentaService
 
         // PrecioUnitario ya es el valor final cobrado (ver RegistrarVentaAsync); quitar la línea
         // resta exactamente eso del total, sin volver a aplicarle IVA.
-        var subtotalConIva = detalle.PrecioUnitario * detalle.Cantidad;
+        var subtotalConIva = Dinero.Subtotal(detalle.PrecioUnitario, detalle.Cantidad);
 
         var totalAbonado = await _dbContext.AbonosCuenta
             .Where(a => a.VentaId == ventaId)
@@ -1147,7 +1148,7 @@ public class VentaService : IVentaService
 
     private async Task<List<DetalleVentaResponse>> ObtenerDetallesVentaAsync(int ventaId)
     {
-        return await _dbContext.DetallesVenta
+        var filas = await _dbContext.DetallesVenta
             .AsNoTracking()
             .Where(d => d.VentaId == ventaId)
             .Join(
@@ -1157,21 +1158,32 @@ public class VentaService : IVentaService
                 // PrecioUnitario ya es el valor final cobrado por unidad (IVA incluido cuando el
                 // producto aplica); acá se descompone en base + IVA para mostrarlo desglosado en
                 // la factura, nunca se le suma IVA encima (ver RegistrarVentaAsync).
-                (detalle, producto) => new DetalleVentaResponse(
+                (detalle, producto) => new
+                {
                     detalle.Id,
                     detalle.ProductoId,
                     producto.Nombre,
                     detalle.Cantidad,
                     detalle.PrecioUnitario,
-                    (detalle.PrecioUnitario * detalle.Cantidad) - (detalle.PrecioUnitario * detalle.Cantidad * (producto.TarifaIva / 100m)),
-                    detalle.PrecioUnitario * detalle.Cantidad * (producto.TarifaIva / 100m),
-                    detalle.PrecioUnitario * detalle.Cantidad))
+                    producto.TarifaIva
+                })
             .ToListAsync();
+
+        // El redondeo al peso (Dinero.Subtotal) se hace en memoria: no se traduce a SQL.
+        return filas
+            .Select(f =>
+            {
+                var bruto = Dinero.Subtotal(f.PrecioUnitario, f.Cantidad);
+                var iva = bruto * (f.TarifaIva / 100m);
+                return new DetalleVentaResponse(
+                    f.Id, f.ProductoId, f.Nombre, f.Cantidad, f.PrecioUnitario, bruto - iva, iva, bruto);
+            })
+            .ToList();
     }
 
     private sealed record CalculoLinea(
         Producto Producto,
-        int Cantidad,
+        decimal Cantidad,
         decimal PrecioUnitario,
         decimal SubtotalSinIva,
         decimal Iva,

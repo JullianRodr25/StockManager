@@ -10,13 +10,13 @@ public class DetallePedido
     public int Id { get; private set; }
     public int PedidoId { get; private set; }
     public int ProductoId { get; private set; }
-    public int Cantidad { get; private set; }
+    public decimal Cantidad { get; private set; }
     public decimal PrecioUnitario { get; private set; }
     public string EstadoLinea { get; private set; } = null!;  // 'Disponible' | 'PorEncargo'
 
     private DetallePedido() { }
 
-    public static DetallePedido Crear(int pedidoId, int productoId, int cantidad, decimal precioUnitario, string estadoLinea = "Disponible")
+    public static DetallePedido Crear(int pedidoId, int productoId, decimal cantidad, decimal precioUnitario, string estadoLinea = "Disponible")
     {
         if (pedidoId <= 0)
             throw new ArgumentException("PedidoId debe ser mayor a 0.", nameof(pedidoId));

@@ -1,6 +1,6 @@
 namespace StockManager.Application.DTOs;
 
-public record LineaPedidoRequest(int ProductoId, int Cantidad);
+public record LineaPedidoRequest(int ProductoId, decimal Cantidad);
 
 /// <summary>
 /// Petición de checkout desde la PWA. El ClienteId no viaja en el body: se toma del
@@ -16,7 +16,7 @@ public record DetallePedidoResponse(
     int Id,
     int ProductoId,
     string ProductoNombre,
-    int Cantidad,
+    decimal Cantidad,
     decimal PrecioUnitario,
     decimal Subtotal,
     string EstadoLinea

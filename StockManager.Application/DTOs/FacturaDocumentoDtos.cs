@@ -55,7 +55,7 @@ public record FacturaCompradorDto(
 
 public record FacturaLineaDto(
     string Producto,
-    int Cantidad,
+    decimal Cantidad,
     decimal PrecioUnitario,
     decimal TarifaIva,
     decimal Total);

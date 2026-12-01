@@ -21,7 +21,7 @@ public record ProductoVendidoItem(
     int ProductoId,
     string Nombre,
     string Categoria,
-    int Unidades,
+    decimal Unidades,
     decimal Ingresos,
     decimal UtilidadEstimada);
 
@@ -30,9 +30,9 @@ public record ReporteProductosVendidosResponse(
     DateOnly Hasta,
     IReadOnlyList<ProductoVendidoItem> Productos);
 
-public record InventarioCategoriaItem(string Categoria, int Productos, int Unidades, decimal ValorCosto, decimal ValorVenta);
+public record InventarioCategoriaItem(string Categoria, int Productos, decimal Unidades, decimal ValorCosto, decimal ValorVenta);
 
-public record ProductoStockBajoItem(int ProductoId, string Nombre, string Categoria, int StockActual, int StockMinimo, int Faltante);
+public record ProductoStockBajoItem(int ProductoId, string Nombre, string Categoria, decimal StockActual, int StockMinimo, decimal Faltante);
 
 public record ReporteInventarioResponse(
     int ProductosActivos,

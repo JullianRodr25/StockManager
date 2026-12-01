@@ -1,3 +1,4 @@
+using StockManager.Domain.Common;
 using Microsoft.EntityFrameworkCore;
 using StockManager.Application.DTOs;
 using StockManager.Application.Services;
@@ -77,11 +78,13 @@ public class PedidoService : IPedidoService
             if (!producto.Activo)
                 throw new ProductoInactivoException(producto.Id, producto.Nombre);
 
+            producto.ValidarCantidad(linea.Cantidad);
+
             var disponible = producto.StockActual >= linea.Cantidad;
             calculos.Add(new CalculoLineaPedido(producto, linea.Cantidad, producto.Precio, disponible));
         }
 
-        var total = calculos.Sum(c => c.PrecioUnitario * c.Cantidad);
+        var total = calculos.Sum(c => Dinero.Subtotal(c.PrecioUnitario, c.Cantidad));
 
         var pedido = Pedido.Crear(clienteId, request.Direccion, total, request.Latitud, request.Longitud);
         _dbContext.Pedidos.Add(pedido);
@@ -388,23 +391,31 @@ public class PedidoService : IPedidoService
 
     private async Task<List<DetallePedidoResponse>> ObtenerDetallesPedidoAsync(int pedidoId)
     {
-        return await _dbContext.DetallesPedido
+        var filas = await _dbContext.DetallesPedido
             .AsNoTracking()
             .Where(d => d.PedidoId == pedidoId)
             .Join(
                 _dbContext.Productos.AsNoTracking(),
                 detalle => detalle.ProductoId,
                 producto => producto.Id,
-                (detalle, producto) => new DetallePedidoResponse(
+                (detalle, producto) => new
+                {
                     detalle.Id,
                     detalle.ProductoId,
                     producto.Nombre,
                     detalle.Cantidad,
                     detalle.PrecioUnitario,
-                    detalle.PrecioUnitario * detalle.Cantidad,
-                    detalle.EstadoLinea))
+                    detalle.EstadoLinea
+                })
             .ToListAsync();
+
+        // El subtotal se redondea al peso en memoria (Dinero.Subtotal no se traduce a SQL).
+        return filas
+            .Select(f => new DetallePedidoResponse(
+                f.Id, f.ProductoId, f.Nombre, f.Cantidad, f.PrecioUnitario,
+                Dinero.Subtotal(f.PrecioUnitario, f.Cantidad), f.EstadoLinea))
+            .ToList();
     }
 
-    private sealed record CalculoLineaPedido(Producto Producto, int Cantidad, decimal PrecioUnitario, bool Disponible);
+    private sealed record CalculoLineaPedido(Producto Producto, decimal Cantidad, decimal PrecioUnitario, bool Disponible);
 }

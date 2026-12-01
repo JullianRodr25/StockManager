@@ -9,12 +9,12 @@ public class DetalleVenta
     public int Id { get; private set; }
     public int VentaId { get; private set; }
     public int ProductoId { get; private set; }
-    public int Cantidad { get; private set; }
+    public decimal Cantidad { get; private set; }
     public decimal PrecioUnitario { get; private set; }
 
     private DetalleVenta() { }
 
-    public static DetalleVenta Crear(int ventaId, int productoId, int cantidad, decimal precioUnitario)
+    public static DetalleVenta Crear(int ventaId, int productoId, decimal cantidad, decimal precioUnitario)
     {
         if (ventaId <= 0)
             throw new ArgumentException("VentaId debe ser mayor a 0.", nameof(ventaId));
@@ -40,7 +40,7 @@ public class DetalleVenta
     /// <summary>
     /// Actualiza la cantidad de la línea. El precio unitario no cambia.
     /// </summary>
-    public void ActualizarCantidad(int nuevaCantidad)
+    public void ActualizarCantidad(decimal nuevaCantidad)
     {
         if (nuevaCantidad <= 0)
             throw new ArgumentException("La cantidad debe ser mayor a 0.", nameof(nuevaCantidad));

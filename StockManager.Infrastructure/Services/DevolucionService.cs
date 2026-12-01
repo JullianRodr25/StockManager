@@ -1,3 +1,4 @@
+using StockManager.Domain.Common;
 using Microsoft.EntityFrameworkCore;
 using StockManager.Application.DTOs;
 using StockManager.Application.Services;
@@ -94,8 +95,8 @@ public class DevolucionService : IDevolucionService
                 throw new ArgumentException($"El producto con ID {c.ProductoId} no existe.");
         }
 
-        var totalDevuelto = devueltasValidadas.Sum(x => x.Linea.Cantidad * x.Detalle.PrecioUnitario);
-        var totalCambio = cambio.Sum(c => c.Cantidad * productos[c.ProductoId].Precio);
+        var totalDevuelto = devueltasValidadas.Sum(x => Dinero.Subtotal(x.Detalle.PrecioUnitario, x.Linea.Cantidad));
+        var totalCambio = cambio.Sum(c => Dinero.Subtotal(productos[c.ProductoId].Precio, c.Cantidad));
         var diferencia = totalCambio - totalDevuelto;
 
         // 2) La plata: un movimiento en efectivo exige caja abierta. Se resuelve ANTES de abrir la
@@ -214,7 +215,7 @@ public class DevolucionService : IDevolucionService
     }
 
     /// <summary>Unidades ya devueltas de cada línea de la venta (suma de todas las devoluciones anteriores).</summary>
-    private async Task<Dictionary<int, int>> YaDevueltoPorLineaAsync(int ventaId)
+    private async Task<Dictionary<int, decimal>> YaDevueltoPorLineaAsync(int ventaId)
     {
         var filas = await (
             from dd in _dbContext.DetallesDevolucion.AsNoTracking()

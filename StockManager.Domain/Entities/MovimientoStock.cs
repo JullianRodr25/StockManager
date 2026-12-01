@@ -10,7 +10,7 @@ public class MovimientoStock
     public int Id { get; private set; }
     public int ProductoId { get; private set; }
     public string Tipo { get; private set; } = null!;  // 'Entrada' | 'SalidaVenta' | 'SalidaPedido' | 'Ajuste' | 'EntradaDevolucion'
-    public int Cantidad { get; private set; }
+    public decimal Cantidad { get; private set; }
     public DateTime Fecha { get; private set; }
     public string ReferenciaTipo { get; private set; } = null!;  // 'Venta' | 'Pedido' | 'Ajuste' | 'Devolucion' | null
     public int? ReferenciaId { get; private set; }
@@ -20,7 +20,7 @@ public class MovimientoStock
     public static MovimientoStock Crear(
         int productoId,
         string tipo,
-        int cantidad,
+        decimal cantidad,
         string referenciaTipo,
         int? referenciaId = null)
     {

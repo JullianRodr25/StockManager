@@ -1,3 +1,5 @@
+using StockManager.Domain.Common;
+
 namespace StockManager.Domain.Entities;
 
 /// <summary>
@@ -9,14 +11,14 @@ public class DetalleCotizacion
     public int Id { get; private set; }
     public int CotizacionId { get; private set; }
     public int ProductoId { get; private set; }
-    public int Cantidad { get; private set; }
+    public decimal Cantidad { get; private set; }
     public decimal PrecioUnitario { get; private set; }
 
-    public decimal Subtotal => Cantidad * PrecioUnitario;
+    public decimal Subtotal => Dinero.Subtotal(PrecioUnitario, Cantidad);
 
     private DetalleCotizacion() { }
 
-    internal static DetalleCotizacion Crear(int productoId, int cantidad, decimal precioUnitario)
+    internal static DetalleCotizacion Crear(int productoId, decimal cantidad, decimal precioUnitario)
     {
         if (productoId <= 0)
             throw new ArgumentException("ProductoId debe ser mayor a 0.", nameof(productoId));

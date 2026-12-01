@@ -15,11 +15,11 @@ public abstract class DomainEvent
 public class ProductoVendidoEvent : DomainEvent
 {
     public int ProductoId { get; }
-    public int Cantidad { get; }
+    public decimal Cantidad { get; }
     public string TipoReferencia { get; }  // "Venta" o "Pedido"
     public int ReferenciaId { get; }
 
-    public ProductoVendidoEvent(int productoId, int cantidad, string tipoReferencia, int referenciaId)
+    public ProductoVendidoEvent(int productoId, decimal cantidad, string tipoReferencia, int referenciaId)
     {
         ProductoId = productoId;
         Cantidad = cantidad;
@@ -34,10 +34,10 @@ public class ProductoVendidoEvent : DomainEvent
 public class ProductoRepuestoEvent : DomainEvent
 {
     public int ProductoId { get; }
-    public int CantidadRepuesta { get; }
-    public int NuevoStock { get; }
+    public decimal CantidadRepuesta { get; }
+    public decimal NuevoStock { get; }
 
-    public ProductoRepuestoEvent(int productoId, int cantidadRepuesta, int nuevoStock)
+    public ProductoRepuestoEvent(int productoId, decimal cantidadRepuesta, decimal nuevoStock)
     {
         ProductoId = productoId;
         CantidadRepuesta = cantidadRepuesta;

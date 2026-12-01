@@ -20,7 +20,7 @@ public class FacturaDocumentoService : IFacturaDocumentoService
     private readonly AppDbContext _db;
 
     // Línea ya normalizada, común a Venta y Pedido.
-    private sealed record LineaOrigen(string Producto, int Cantidad, decimal PrecioUnitario, decimal TarifaIva);
+    private sealed record LineaOrigen(string Producto, decimal Cantidad, decimal PrecioUnitario, decimal TarifaIva);
 
     public FacturaDocumentoService(AppDbContext db)
     {
@@ -275,7 +275,7 @@ public class FacturaDocumentoService : IFacturaDocumentoService
         Configuracion? configuracion)
     {
         var lineas = origen
-            .Select(l => new FacturaLineaDto(FormatoTexto.ATitulo(l.Producto)!, l.Cantidad, l.PrecioUnitario, l.TarifaIva, l.PrecioUnitario * l.Cantidad))
+            .Select(l => new FacturaLineaDto(FormatoTexto.ATitulo(l.Producto)!, l.Cantidad, l.PrecioUnitario, l.TarifaIva, Dinero.Subtotal(l.PrecioUnitario, l.Cantidad)))
             .ToList();
 
         // Misma convención que VentaService: PrecioUnitario es el valor cobrado y el IVA de la

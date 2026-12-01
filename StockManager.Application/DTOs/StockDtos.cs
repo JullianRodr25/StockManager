@@ -5,4 +5,4 @@ namespace StockManager.Application.DTOs;
 /// real: solo lo mínimo para que el frontend actualice el número en pantalla sin tener que
 /// volver a pedir el producto completo.
 /// </summary>
-public record CambioStockDto(int ProductoId, int StockActual);
+public record CambioStockDto(int ProductoId, decimal StockActual);

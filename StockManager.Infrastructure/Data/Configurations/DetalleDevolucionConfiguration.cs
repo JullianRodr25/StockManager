@@ -20,7 +20,7 @@ public class DetalleDevolucionConfiguration : IEntityTypeConfiguration<DetalleDe
         builder.Property(d => d.DevolucionId).IsRequired();
         builder.Property(d => d.Sentido).IsRequired().HasMaxLength(20);
         builder.Property(d => d.ProductoId).IsRequired();
-        builder.Property(d => d.Cantidad).IsRequired();
+        builder.Property(d => d.Cantidad).HasPrecision(18, 3).IsRequired();
         builder.Property(d => d.PrecioUnitario).HasColumnType("decimal(12, 2)").IsRequired();
         builder.Property(d => d.ReintegradoAlStock).IsRequired();
 

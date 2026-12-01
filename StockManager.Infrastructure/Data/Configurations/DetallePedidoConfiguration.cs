@@ -26,6 +26,7 @@ public class DetallePedidoConfiguration : IEntityTypeConfiguration<DetallePedido
             .IsRequired();
 
         builder.Property(dp => dp.Cantidad)
+            .HasPrecision(18, 3)
             .IsRequired();
 
         builder.Property(dp => dp.PrecioUnitario)

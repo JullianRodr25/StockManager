@@ -16,7 +16,7 @@ public static class StockBajoEvaluador
     /// stock sigue bajo: solo se genera una vez por "episodio" (hasta que se repone por
     /// encima del mínimo).
     /// </summary>
-    public static Resultado Evaluar(int stockActual, int stockMinimo, bool notificacionActiva)
+    public static Resultado Evaluar(decimal stockActual, int stockMinimo, bool notificacionActiva)
     {
         var enStockBajo = stockActual <= stockMinimo;
         return new Resultado(

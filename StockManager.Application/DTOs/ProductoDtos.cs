@@ -12,7 +12,7 @@ public class ProductoResponse
     public string Nombre { get; set; } = null!;
     public int CategoriaId { get; set; }
     public decimal Precio { get; set; }
-    public int StockActual { get; set; }
+    public decimal StockActual { get; set; }
     public int StockMinimo { get; set; }
     public bool AplicaIva { get; set; }
     public decimal TarifaIva { get; set; }
@@ -60,7 +60,7 @@ public class CrearProductoRequest
     public string Nombre { get; set; } = null!;
     public int CategoriaId { get; set; }
     public decimal Precio { get; set; }
-    public int StockInicial { get; set; }
+    public decimal StockInicial { get; set; }
     public int StockMinimo { get; set; }
     // Si el producto causa IVA. TarifaIva solo se usa (y se exige con sentido) cuando esto es
     // true; si es false, el backend siempre guarda TarifaIva = 0 sin importar lo que venga acá.
@@ -105,7 +105,7 @@ public class ActualizarProductoRequest
 /// </summary>
 public class AjustarStockRequest
 {
-    public int Delta { get; set; }
+    public decimal Delta { get; set; }
 }
 
 /// <summary>
