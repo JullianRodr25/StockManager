@@ -215,7 +215,7 @@ public class DevolucionService : IDevolucionService
     }
 
     /// <summary>Unidades ya devueltas de cada línea de la venta (suma de todas las devoluciones anteriores).</summary>
-    private async Task<Dictionary<int, int>> YaDevueltoPorLineaAsync(int ventaId)
+    private async Task<Dictionary<int, decimal>> YaDevueltoPorLineaAsync(int ventaId)
     {
         var filas = await (
             from dd in _dbContext.DetallesDevolucion.AsNoTracking()

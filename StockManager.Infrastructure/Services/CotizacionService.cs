@@ -245,7 +245,7 @@ public class CotizacionService : ICotizacionService
         var ids = agrupadas.Select(l => l.ProductoId).ToList();
         var productos = await _db.Productos.AsNoTracking().Where(p => ids.Contains(p.Id)).ToDictionaryAsync(p => p.Id);
 
-        var lineas = new List<(int, int, decimal)>();
+        var lineas = new List<(int, decimal, decimal)>();
         foreach (var linea in agrupadas)
         {
             if (!productos.TryGetValue(linea.ProductoId, out var producto))
